@@ -57,6 +57,13 @@ run = "go build -o bin/railpack cmd/cli/main.go"
 
 [tasks.clean]
 run = [
+  # Not strictly necessary, but most of the time you don't want to muck with a remote Docker installation
+  '''
+  if [ -n "${DOCKER_HOST:-}" ]; then
+    echo "Error: DOCKER_HOST is set ($DOCKER_HOST). Please run this script directly on that box instead." >&2
+    exit 1
+  fi
+  ''',
   "rm -rf bin dist docs/dist tmp",
   "find . -type d -name node_modules -prune -exec rm -rf {} +",
   # clean up buildkit cache, avoids cached layers from being used
